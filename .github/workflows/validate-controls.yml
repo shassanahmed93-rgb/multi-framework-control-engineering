@@ -3,6 +3,7 @@ name: Validate control library
 on:
   push:
     paths:
+      - "api/**"
       - "controls/**"
       - "schemas/**"
       - "scripts/**"
