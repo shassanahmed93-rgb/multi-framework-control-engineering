@@ -68,8 +68,19 @@ The generator writes two Markdown files under `docs/`. Re-run it after changing 
 ## CI behaviour
 The workflow runs on pushes and pull requests. It installs dependencies, validates every control against the schema, runs tests, regenerates documentation, and fails if generated documentation is stale. A malformed control therefore fails the check before it can be merged under a required-status-check branch protection policy.
 
-## Example negative test
-Change a control ID to `iam-1` or remove its `owner` field. The validator should exit non-zero and GitHub Actions should mark the check as failed.
+## Verified CI demonstrations
+
+The repository includes two real GitHub Actions runs that demonstrate both sides of the quality gate:
+
+| Scenario | What happened | Evidence |
+|---|---|---|
+| Valid baseline | Schema validation, unit tests, and generated-documentation check completed successfully on `main`. | [Successful CI run](https://github.com/shassanahmed93-rgb/multi-framework-control-engineering/actions/runs/48754017847) |
+| Deliberately invalid change | In a separate demo branch, the `owner` value for `IAM-01` was changed from a string to an integer. JSON Schema validation failed, and later steps were skipped. | [Failed CI run](https://github.com/shassanahmed93-rgb/multi-framework-control-engineering/actions/runs/48754220011) · [Demo pull request #1](https://github.com/shassanahmed93-rgb/multi-framework-control-engineering/pull/1) |
+
+The negative-test pull request is intentionally left open and must **not** be merged. The `main` branch remains on the valid implementation. This is a controlled demonstration of the pipeline rejecting malformed data, not a failure in the current baseline.
+
+For a step-by-step walkthrough, see [the presentation guide](docs/PRESENTATION_GUIDE.md).
+
 
 ## AI-assisted testing and evidence: safe extension point
 The structured fields make it possible to add an AI assistant that proposes test cases, evidence requests, and likely gaps. In a production design, AI output should be advisory, cite the source material, preserve human approval, and never mark a control effective or compliant. Deterministic schema validation and test rules remain authoritative.
