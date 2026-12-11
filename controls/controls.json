@@ -2,7 +2,7 @@
   {
     "id": "IAM-01",
     "statement": "Unique user identities",
-    "owner": "IAM",
+    "owner": 42,
     "test": "Verify each workforce member has a unique identity; sample active accounts and compare to the approved personnel roster.",
     "evidence_source": "Identity provider user export",
     "framework_mappings": {
