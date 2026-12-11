@@ -1,0 +1,352 @@
+[
+  {
+    "id": "IAM-01",
+    "statement": "Unique user identities",
+    "owner": "IAM",
+    "test": "Verify each workforce member has a unique identity; sample active accounts and compare to the approved personnel roster.",
+    "evidence_source": "Identity provider user export",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.5.16",
+      "SOC_2": "CC6.1",
+      "NIST_CSF_2_0": "PR.AA-01"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "IAM-02",
+    "statement": "Multi-factor authentication",
+    "owner": "IAM",
+    "test": "Inspect MFA enforcement for workforce and privileged accounts; fail if any in-scope account is exempt without approval.",
+    "evidence_source": "Identity provider MFA policy export",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.8.5",
+      "SOC_2": "CC6.1",
+      "NIST_CSF_2_0": "PR.AA-03"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "IAM-03",
+    "statement": "Privileged access restriction",
+    "owner": "Security Engineering",
+    "test": "Compare privileged group membership to approved access requests and confirm least privilege.",
+    "evidence_source": "Privileged group membership export",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.8.2",
+      "SOC_2": "CC6.3",
+      "NIST_CSF_2_0": "PR.AA-05"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "IAM-04",
+    "statement": "Access reviews",
+    "owner": "System Owners",
+    "test": "Confirm quarterly access reviews are completed, exceptions are tracked, and removals are evidenced.",
+    "evidence_source": "Quarterly access review records",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.5.18",
+      "SOC_2": "CC6.2",
+      "NIST_CSF_2_0": "PR.AA-05"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "IAM-05",
+    "statement": "Joiner-mover-leaver process",
+    "owner": "People Operations",
+    "test": "Sample hires, role changes, and departures and verify access is provisioned, adjusted, or revoked promptly.",
+    "evidence_source": "HRIS events and access tickets",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.5.16",
+      "SOC_2": "CC6.2",
+      "NIST_CSF_2_0": "PR.AA-01"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "AST-01",
+    "statement": "Asset inventory",
+    "owner": "IT Operations",
+    "test": "Reconcile cloud and endpoint inventory against approved asset records; investigate unknown assets.",
+    "evidence_source": "Cloud asset inventory export",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.5.9",
+      "SOC_2": "CC6.1",
+      "NIST_CSF_2_0": "ID.AM-01"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "AST-02",
+    "statement": "Data classification",
+    "owner": "Data Owners",
+    "test": "Sample repositories and datasets and verify classification labels match the data classification policy.",
+    "evidence_source": "Data catalogue and repository labels",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.5.12",
+      "SOC_2": "C1.1",
+      "NIST_CSF_2_0": "ID.AM-07"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "CRY-01",
+    "statement": "Encryption at rest",
+    "owner": "Cloud Engineering",
+    "test": "Inspect storage configurations and confirm encryption is enabled using approved key management.",
+    "evidence_source": "Cloud storage configuration export",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.8.24",
+      "SOC_2": "CC6.7",
+      "NIST_CSF_2_0": "PR.DS-01"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "CRY-02",
+    "statement": "Encryption in transit",
+    "owner": "Platform Engineering",
+    "test": "Inspect externally reachable service configurations and confirm modern TLS is enforced.",
+    "evidence_source": "TLS configuration scan report",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.8.24",
+      "SOC_2": "CC6.7",
+      "NIST_CSF_2_0": "PR.DS-02"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "LOG-01",
+    "statement": "Security event logging",
+    "owner": "Security Operations",
+    "test": "Verify critical systems generate authentication, administrative, and security-relevant events.",
+    "evidence_source": "Central logging source inventory",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.8.15",
+      "SOC_2": "CC7.2",
+      "NIST_CSF_2_0": "DE.CM-01"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "LOG-02",
+    "statement": "Log protection and retention",
+    "owner": "Security Operations",
+    "test": "Inspect access controls, retention settings, and deletion protections for centralized logs.",
+    "evidence_source": "Logging platform retention and IAM settings",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.8.15",
+      "SOC_2": "CC7.2",
+      "NIST_CSF_2_0": "PR.DS-11"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "VUL-01",
+    "statement": "Vulnerability scanning",
+    "owner": "Security Engineering",
+    "test": "Confirm in-scope assets are scanned on schedule and findings are triaged by severity.",
+    "evidence_source": "Vulnerability scanner reports",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.8.8",
+      "SOC_2": "CC7.1",
+      "NIST_CSF_2_0": "ID.RA-01"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "VUL-02",
+    "statement": "Remediation tracking",
+    "owner": "System Owners",
+    "test": "Sample vulnerabilities and verify owners, due dates, risk acceptance, and closure evidence are recorded.",
+    "evidence_source": "Vulnerability remediation tickets",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.8.8",
+      "SOC_2": "CC7.1",
+      "NIST_CSF_2_0": "ID.RA-06"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "CHG-01",
+    "statement": "Change approval",
+    "owner": "Engineering",
+    "test": "Sample production changes and verify documented review, approval, testing, and deployment traceability.",
+    "evidence_source": "Change management records",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.8.32",
+      "SOC_2": "CC8.1",
+      "NIST_CSF_2_0": "PR.PS-04"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "CHG-02",
+    "statement": "Separation of duties in deployment",
+    "owner": "Engineering",
+    "test": "Verify production deployment permissions and branch protections prevent unreviewed self-approval where required.",
+    "evidence_source": "Repository branch protection settings",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.8.32",
+      "SOC_2": "CC8.1",
+      "NIST_CSF_2_0": "PR.PS-04"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "BCP-01",
+    "statement": "Backup execution",
+    "owner": "IT Operations",
+    "test": "Inspect backup job results and verify critical systems have successful backups within defined objectives.",
+    "evidence_source": "Backup platform job reports",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.8.13",
+      "SOC_2": "A1.2",
+      "NIST_CSF_2_0": "PR.DS-11"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "BCP-02",
+    "statement": "Restore testing",
+    "owner": "IT Operations",
+    "test": "Review restore test evidence and confirm results, recovery duration, and follow-up actions are documented.",
+    "evidence_source": "Backup restoration test records",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.8.13",
+      "SOC_2": "A1.3",
+      "NIST_CSF_2_0": "RC.RP-03"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "IR-01",
+    "statement": "Incident response plan",
+    "owner": "Security Operations",
+    "test": "Verify the incident response plan defines roles, escalation, communications, and decision authority.",
+    "evidence_source": "Approved incident response plan",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.5.24",
+      "SOC_2": "CC7.4",
+      "NIST_CSF_2_0": "RS.MA-01"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "IR-02",
+    "statement": "Incident exercises",
+    "owner": "Security Operations",
+    "test": "Confirm incident response exercises occur periodically and lessons learned have assigned actions.",
+    "evidence_source": "Tabletop exercise reports",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.5.24",
+      "SOC_2": "CC7.4",
+      "NIST_CSF_2_0": "RS.MA-02"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "TPR-01",
+    "statement": "Supplier security due diligence",
+    "owner": "Procurement",
+    "test": "Sample new critical suppliers and verify security risk assessment occurs before onboarding.",
+    "evidence_source": "Supplier assessment records",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.5.19",
+      "SOC_2": "CC9.2",
+      "NIST_CSF_2_0": "GV.SC-06"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "TPR-02",
+    "statement": "Supplier reassessment",
+    "owner": "Procurement",
+    "test": "Verify critical suppliers are reassessed at a defined cadence and material changes trigger review.",
+    "evidence_source": "Supplier reassessment register",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.5.22",
+      "SOC_2": "CC9.2",
+      "NIST_CSF_2_0": "GV.SC-07"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "SDLC-01",
+    "statement": "Secure code review",
+    "owner": "Engineering",
+    "test": "Sample merged code changes and verify peer review and automated security checks are completed.",
+    "evidence_source": "Pull request review and CI records",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.8.28",
+      "SOC_2": "CC8.1",
+      "NIST_CSF_2_0": "PR.PS-06"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "SDLC-02",
+    "statement": "Secrets management",
+    "owner": "Platform Engineering",
+    "test": "Scan approved repositories for exposed secrets and inspect use of managed secret storage.",
+    "evidence_source": "Secret scanning alerts and vault configuration",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.8.12",
+      "SOC_2": "CC6.1",
+      "NIST_CSF_2_0": "PR.DS-01"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "PRV-01",
+    "statement": "Data retention and deletion",
+    "owner": "Privacy",
+    "test": "Verify retention schedules are approved and sample deletion requests or lifecycle jobs for evidence of execution.",
+    "evidence_source": "Retention schedules and deletion logs",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.5.34",
+      "SOC_2": "P4.2",
+      "NIST_CSF_2_0": "PR.DS-01"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  },
+  {
+    "id": "GOV-01",
+    "statement": "Security policy review",
+    "owner": "Security Governance",
+    "test": "Confirm core security policies have an accountable owner, approval, review date, and communicated version.",
+    "evidence_source": "Policy register and approval history",
+    "framework_mappings": {
+      "ISO_27001_2022": "A.5.1",
+      "SOC_2": "CC5.3",
+      "NIST_CSF_2_0": "GV.PO-01"
+    },
+    "status": "defined",
+    "frequency": "quarterly"
+  }
+]
