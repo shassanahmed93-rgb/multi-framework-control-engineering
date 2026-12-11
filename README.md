@@ -12,6 +12,8 @@ Translate control requirements into reusable machine-readable definitions, map o
 - 25 fictional security controls with owners, test procedures, evidence sources, status, frequency, and mappings.
 - A JSON Schema (Draft 2020-12) that rejects missing fields, invalid identifiers, unknown properties, and malformed framework references.
 - A Python validator and documentation generator.
+- A read-only FastAPI service for control lookup, filtering, and framework coverage.
+- An optional AI-assisted evidence/test suggestion script using an OpenAI-compatible chat completions API. Suggestions are advisory and require human review.
 - A GitHub Actions workflow that runs validation, unit tests, and regenerates documentation on pushes and pull requests.
 - Generated control catalogue and framework coverage matrix for ISO/IEC 27001:2022 Annex A, SOC 2 Trust Services Criteria, and NIST CSF 2.0.
 
@@ -21,12 +23,14 @@ Translate control requirements into reusable machine-readable definitions, map o
 ```
 .
 ├── .github/workflows/validate-controls.yml
+├── api/main.py
 ├── controls/controls.json
 ├── docs/
 │   ├── CONTROL_CATALOG.md
 │   └── FRAMEWORK_COVERAGE.md
 ├── schemas/control.schema.json
 ├── scripts/
+│   ├── ai_assist.py
 │   ├── generate_docs.py
 │   └── validate_controls.py
 ├── tests/test_controls.py
@@ -44,7 +48,20 @@ pip install -r requirements.txt
 python scripts/validate_controls.py
 python -m unittest discover -s tests -v
 python scripts/generate_docs.py
+uvicorn api.main:app --reload
 ```
+
+The API exposes `GET /health`, `GET /controls`, `GET /controls/{control_id}`, and `GET /frameworks/coverage`. Filter controls with `GET /controls?framework=SOC_2` or `GET /controls?owner=Security%20Operations`.
+
+### Optional AI-assisted suggestions
+
+Set `OPENAI_API_KEY` and optionally `OPENAI_BASE_URL` / `OPENAI_MODEL`, then run:
+
+```bash
+python scripts/ai_assist.py IAM-02
+```
+
+The script sends only the selected fictional control definition to the configured model endpoint. Review all generated test steps and evidence suggestions. The tool does not collect evidence, execute tests, or determine compliance.
 
 The generator writes two Markdown files under `docs/`. Re-run it after changing the control library.
 
