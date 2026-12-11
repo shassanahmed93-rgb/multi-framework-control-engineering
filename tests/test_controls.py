@@ -10,7 +10,7 @@ class ControlSchemaTests(unittest.TestCase):
     def setUpClass(cls):
         cls.schema = json.loads((ROOT / "schemas/control.schema.json").read_text(encoding="utf-8"))
         cls.controls = json.loads((ROOT / "controls/controls.json").read_text(encoding="utf-8"))
-        cls.validator = Draft202012Validator(cls.schema)
+        cls.validator = Draft202012Validator(cls.schema['items'])
 
     def test_catalogue_has_25_valid_controls(self):
         self.assertEqual(len(self.controls), 25)
