@@ -1,0 +1,76 @@
+# Multi-Framework Control Engineering
+
+A small, evidence-oriented control engineering project that defines security controls once as JSON, validates them against JSON Schema, and generates human-readable documentation plus framework coverage reports.
+
+## Role this project targets
+**Junior / Associate GRC Engineer, Security Compliance Engineer, or GRC Automation Analyst.**
+
+## Requirement demonstrated
+Translate control requirements into reusable machine-readable definitions, map one control library to multiple frameworks, and enforce quality gates in CI so malformed or incomplete control changes cannot merge unnoticed.
+
+## What I built
+- 25 fictional security controls with owners, test procedures, evidence sources, status, frequency, and mappings.
+- A JSON Schema (Draft 2020-12) that rejects missing fields, invalid identifiers, unknown properties, and malformed framework references.
+- A Python validator and documentation generator.
+- A GitHub Actions workflow that runs validation, unit tests, and regenerates documentation on pushes and pull requests.
+- Generated control catalogue and framework coverage matrix for ISO/IEC 27001:2022 Annex A, SOC 2 Trust Services Criteria, and NIST CSF 2.0.
+
+> **Important:** Framework mappings are illustrative crosswalks for a fictional environment. They are not legal interpretations, audit conclusions, or proof that an organization is compliant. A mapping indicates a relationship to investigate, not equivalence between frameworks.
+
+## Repository layout
+```
+.
+├── .github/workflows/validate-controls.yml
+├── controls/controls.json
+├── docs/
+│   ├── CONTROL_CATALOG.md
+│   └── FRAMEWORK_COVERAGE.md
+├── schemas/control.schema.json
+├── scripts/
+│   ├── generate_docs.py
+│   └── validate_controls.py
+├── tests/test_controls.py
+├── requirements.txt
+└── README.md
+```
+
+## Run locally
+Requires Python 3.11 or newer.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate       # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python scripts/validate_controls.py
+python -m unittest discover -s tests -v
+python scripts/generate_docs.py
+```
+
+The generator writes two Markdown files under `docs/`. Re-run it after changing the control library.
+
+## CI behaviour
+The workflow runs on pushes and pull requests. It installs dependencies, validates every control against the schema, runs tests, regenerates documentation, and fails if generated documentation is stale. A malformed control therefore fails the check before it can be merged under a required-status-check branch protection policy.
+
+## Example negative test
+Change a control ID to `iam-1` or remove its `owner` field. The validator should exit non-zero and GitHub Actions should mark the check as failed.
+
+## AI-assisted testing and evidence: safe extension point
+The structured fields make it possible to add an AI assistant that proposes test cases, evidence requests, and likely gaps. In a production design, AI output should be advisory, cite the source material, preserve human approval, and never mark a control effective or compliant. Deterministic schema validation and test rules remain authoritative.
+
+## What I would do differently in production
+1. Version the schema and control library, and publish immutable releases.
+2. Add provenance metadata, evidence timestamps, retention rules, and cryptographic hashes for evidence objects.
+3. Introduce framework-specific mapping references with source citations and review dates.
+4. Add policy-as-code checks, signed attestations, role-based approvals, and audit logging.
+5. Store evidence in a controlled system rather than committing sensitive evidence to Git.
+6. Add API endpoints and authenticated integrations with ticketing, cloud posture, identity, and vulnerability tools.
+7. Add mapping confidence and reviewer sign-off; never infer compliance from a control-to-framework mapping alone.
+
+## What I learned
+A control library becomes useful to engineers when it is testable and consistently structured, not merely written in a spreadsheet. JSON Schema catches structural defects early, while Python can enforce cross-record rules and generate repeatable outputs. Framework mapping is the judgment-heavy part: similar control themes do not mean identical scope, intent, or audit evidence. I would therefore treat mappings as reviewed relationships with traceable sources, not automatic compliance claims.
+
+## Data and safety
+All control examples are fictional. No customer evidence, credentials, personal data, or third-party systems are included or scanned.
+
+## License
+MIT
