@@ -1,0 +1,45 @@
+name: Validate control library
+
+on:
+  push:
+    paths:
+      - "controls/**"
+      - "schemas/**"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/validate-controls.yml"
+      - "requirements.txt"
+  pull_request:
+    paths:
+      - "controls/**"
+      - "schemas/**"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/validate-controls.yml"
+      - "requirements.txt"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate controls and generated documentation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Validate JSON Schema and catalogue rules
+        run: python scripts/validate_controls.py
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Verify generated documentation is current
+        run: |
+          python scripts/generate_docs.py
+          git diff --exit-code -- docs/
